@@ -249,6 +249,8 @@ class ScreenRecoveryUI : public RecoveryUI, public DrawInterface {
   // For Lid switch handle
   int SetSwCallback(int code, int value) override;
 
+  void DemonstratePutCharBug();
+
  protected:
   static constexpr int kMenuIndent = 4;
 
