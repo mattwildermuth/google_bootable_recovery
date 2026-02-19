@@ -1106,6 +1106,31 @@ void ScreenRecoveryUI::PutChar(char ch) {
   }
 }
 
+void ScreenRecoveryUI::DemonstratePutCharBug() {
+  // ScreenRecoveryUI::PutChar() does not check the bounds of the
+  // `text_` two-dimensional array before incrementing the current row
+  // position in the array. This can lead to situations where the row
+  // position points to a location outside the bounds of the `text_`
+  // array. The bounds of the `text_` array are stored in `text_rows_`
+  // and `text_cols_`.
+
+  for (int x = 0; x < text_rows_; x++)
+    PutChar('\n');
+
+  // The variable storing the current row position in the `text_`
+  // array, `text_row_`, now points outside array bounds
+  // (i.e., `text_row_` = `text_rows_`).
+
+  // Indexing `text_` with `text_row_` is now undefined behavior.
+
+  // `text_` is indexed by `text_row_` every time the user requests
+  // character(s) be written to the screen (e.g.,
+  // ScreenRecoveryUI::Print()). If the value at `text_[text_row_]` is
+  // null, then performing `text_[text_row_][text_col_], as is done
+  // when writing a character to the screen, will trigger a segfault
+  PrintOnScreenOnly("I (almost certainly) never get printed out");
+}
+
 void ScreenRecoveryUI::ClearText() {
   std::lock_guard<std::mutex> lg(updateMutex);
   text_col_ = 0;

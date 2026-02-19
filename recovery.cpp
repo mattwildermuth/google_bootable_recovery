@@ -898,6 +898,9 @@ Device::BuiltinAction start_recovery(Device* device, const std::vector<std::stri
   //    for 5s followed by an automatic reboot.
   if (status != INSTALL_REBOOT) {
     if (status == INSTALL_NONE || ui->IsTextVisible()) {
+      ScreenRecoveryUI* screen_ui = static_cast<ScreenRecoveryUI*>(ui);
+      screen_ui->DemonstratePutCharBug();
+
       auto temp = PromptAndWait(device, status);
       if (temp != Device::NO_ACTION) {
         next_action = temp;
